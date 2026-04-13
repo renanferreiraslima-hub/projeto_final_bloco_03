@@ -11,7 +11,7 @@ function FormProduto() {
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [categorias, setCategorias] = useState<Categoria[]>([]);
-    const [categoria, setCategoria] = useState<Categoria>({ id: 0, descricao: '' });
+    const [categoria, setCategoria] = useState<Categoria>({ id: 0, nome: '' });
     const [produto, setProduto] = useState<Produto>({} as Produto);
 
     // Busca o produto por ID para edição
@@ -80,7 +80,7 @@ function FormProduto() {
         retornar();
     }
 
-    const carregandoCategoria = categoria.descricao === '';
+    const carregandoCategoria = categoria.nome === '';
 
     return (
         <div className="container flex flex-col mx-auto items-center">
@@ -123,7 +123,7 @@ function FormProduto() {
                     >
                         <option value="" selected disabled>Selecione uma Categoria</option>
                         {categorias.map((cat) => (
-                            <option key={cat.id} value={cat.id}>{cat.descricao}</option>
+                            <option key={cat.id} value={cat.id}>{cat.nome}</option>
                         ))}
                     </select>
                 </div>
